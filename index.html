@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>colablearn — Build Real Engineering Projects With Consistent Progress</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            paper: '#F7F6F2',
+            ink: '#111111',
+            muted: '#5E5D58',
+            rule: '#E2E0D8',
+            accent: '#E84515',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-paper text-ink antialiased selection:bg-ink selection:text-paper">
+
+  <!-- NAVIGATION -->
+  <nav class="sticky top-0 z-50 border-b border-rule bg-paper/92 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4 sm:py-5">
+      <a href="#" class="font-display text-lg font-bold tracking-tight text-ink">
+        colablearn<span class="text-accent">.</span>
+      </a>
+      <div class="hidden items-center gap-8 text-sm text-muted md:flex">
+        <a href="#methodology" class="transition hover:text-ink">How it works</a>
+        <a href="#cohort01" class="transition hover:text-ink">Cohort 01</a>
+        <a href="#founder" class="transition hover:text-ink">About</a>
+        <a href="#pricing" class="transition hover:text-ink">Pricing</a>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="#join" onclick="switchJoinTab('free')" class="hidden text-xs font-medium text-muted transition hover:text-ink sm:inline">
+          Free Wiki
+        </a>
+        <a href="#join" onclick="switchJoinTab('paid')" class="rounded-full bg-ink px-5 py-2 text-xs font-medium tracking-wide text-paper transition hover:bg-accent">
+          Apply · Cohort 01
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- 01. HERO (GENERAL ENGINEERING & CAREER REALITY) -->
+  <header class="mx-auto max-w-6xl px-6 pb-20 pt-14 md:pt-24">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+      <div class="lg:col-span-8">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">
+          Interdisciplinary Engineering Community · Founded by a Northwestern M.S. Mech Engineer
+        </p>
+        <h1 class="mt-5 font-display text-4xl font-semibold leading-[1.06] tracking-[-0.03em] text-ink sm:text-6xl">
+          Engineers who build get hired.
+        </h1>
+      </div>
+      <div class="lg:col-span-4 lg:pb-1">
+        <p class="text-sm leading-relaxed text-muted">
+          Hiring managers have seen a thousand resumes listing the same online certificates. What actually earns you the internship or job is proving you can design, debug, and finish a real project alongside engineers from other disciplines.
+        </p>
+        <div class="mt-6 flex flex-wrap items-center gap-5">
+          <a href="#join" onclick="switchJoinTab('paid')" class="rounded-full bg-ink px-6 py-3 text-sm font-medium text-paper transition hover:bg-accent">
+            Apply for Cohort 01
+          </a>
+          <a href="#join" onclick="switchJoinTab('free')" class="text-sm font-medium text-ink underline decoration-rule underline-offset-4 transition hover:decoration-ink">
+            Read the free study wiki
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- HERO PHOTOGRAPH -->
+    <div class="mt-12 sm:mt-14">
+      <div class="overflow-hidden rounded-lg bg-stone-200">
+        <img
+          src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1800&q=85"
+          alt="Engineer designing and testing hardware systems on a technical workstation"
+          class="h-[300px] w-full object-cover sm:h-[500px]"
+        />
+      </div>
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
+        <span>Built for college students and working engineers across core disciplines.</span>
+        <span>First cohort (Applied Robotics) begins Dec 14, 2026</span>
+      </div>
+    </div>
+
+    <!-- THE HONEST PAIN POINT -->
+    <div class="mt-16 grid grid-cols-1 gap-8 border-t border-rule pt-12 md:grid-cols-12">
+      <div class="md:col-span-5">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Why most self-learning stalls</p>
+        <h2 class="mt-2 font-display text-2xl font-semibold leading-snug tracking-[-0.02em] text-ink">
+          Ambitious learning goals rarely fail in month two. They fail in week one.
+        </h2>
+      </div>
+      <div class="space-y-4 text-sm leading-relaxed text-muted md:col-span-7">
+        <p>
+          Almost every student and working professional has a folder of half-watched courses and unfinished project ideas. It rarely happens because the concepts are too difficult. It happens because you sit down alone at night, hit one broken software setup or confusing hardware snag, lose three days, and quietly move on.
+        </p>
+        <p class="font-medium text-ink">
+          colablearn is built around a single promise: giving you the team, structure, tools, and guidance to make steady, measurable progress every week until your project actually works.
+        </p>
+      </div>
+    </div>
+  </header>
+
+  <!-- 02. METHODOLOGY (STRICT UNIFORM STYLING) -->
+  <section id="methodology" class="border-t border-rule bg-white py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">How learning works here</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+          Four things serious learners need, and rarely have on their own.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Whether you are a second-year student preparing for core internships or a working professional moving into hardware and product roles, consistent progress comes down to the environment around you.
+        </p>
+      </div>
+
+      <!-- ALL 4 ITEMS USE IDENTICAL BORDER & COLOR HIERARCHY -->
+      <div class="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2">
+        <div class="border-t border-rule pt-5">
+          <span class="text-xs font-semibold tracking-wider text-muted">01</span>
+          <h3 class="mt-2 font-display text-xl font-semibold text-ink">Interdisciplinary teams matched by level</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Real engineering work crosses branch boundaries. You join a 3-person team spanning Mechanical, Electronics, and Software. We form separate teams for beginners and experienced engineers so everyone is stretched without feeling lost.
+          </p>
+        </div>
+
+        <div class="border-t border-rule pt-5">
+          <span class="text-xs font-semibold tracking-wider text-muted">02</span>
+          <h3 class="mt-2 font-display text-xl font-semibold text-ink">Peer study circles &amp; open study wiki</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Building exposes the exact theory you need next. Alongside your project, you study core topics on a fixed schedule with peers tackling the same track, supported by our open wiki so theory turns into practice the same week.
+          </p>
+        </div>
+
+        <div class="border-t border-rule pt-5">
+          <span class="text-xs font-semibold tracking-wider text-muted">03</span>
+          <h3 class="mt-2 font-display text-xl font-semibold text-ink">Daily mentors to get you unstuck</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            Waiting a week for a forum reply kills momentum. Dedicated mentors hold fixed daily hours specifically to troubleshoot your code, wiring, or CAD models and keep your team moving forward.
+          </p>
+        </div>
+
+        <div class="border-t border-rule pt-5">
+          <span class="text-xs font-semibold tracking-wider text-muted">04</span>
+          <h3 class="mt-2 font-display text-xl font-semibold text-ink">Regular reviews from industry professionals</h3>
+          <p class="mt-3 text-sm leading-relaxed text-muted">
+            At key milestones, practicing industry engineers review your design decisions, wiring, and code. You get honest, practical feedback grounded in how real products are engineered.
+          </p>
+        </div>
+      </div>
+
+      <!-- LARGER COMMUNITY VISION -->
+      <div class="mt-16 rounded-lg border border-rule bg-paper p-6 sm:p-8">
+        <div class="grid grid-cols-1 gap-6 md:grid-cols-12 md:items-center">
+          <div class="md:col-span-4">
+            <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">The long-term vision</p>
+            <h3 class="mt-1.5 font-display text-xl font-semibold text-ink">A lasting community of builders.</h3>
+          </div>
+          <div class="md:col-span-8">
+            <p class="text-sm leading-relaxed text-muted">
+              colablearn is built to grow far beyond a single subject. Future cohorts will take on real-world challenges across electric vehicles, manufacturing technology, embedded systems, and energy. <strong class="font-medium text-ink">We are starting with Robotics in Cohort 01</strong> because few fields bring mechanical, electronics, and software engineers together as naturally.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03. COHORT 01: APPLIED ROBOTICS (CLEAR, EXTENSIVE & JARGON-FREE) -->
+  <section id="cohort01" class="border-t border-rule py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div class="max-w-2xl">
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Where we begin · Cohort 01 (Dec 14 – Dec 27)</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+            Applied Robotics: build an object-tracking robotic camera mount in 14 days.
+          </h2>
+        </div>
+        <p class="max-w-sm text-sm leading-relaxed text-muted">
+          No prior robotics experience or heavy workstation required. You begin in free browser tools and finish by running your team's work on real motors.
+        </p>
+      </div>
+
+      <!-- COHORT 01 MANDATE (CLEAN, DIRECT, NO EXTRA TAGS) -->
+      <div class="mt-10 rounded-lg border border-rule bg-white p-6 sm:p-8">
+        <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Cohort 01 Mandate</p>
+        <p class="mt-3 text-base leading-relaxed text-ink">
+          Every three-person team will design, wire, program, and test a <strong>Robotic Camera Mount</strong> that turns left, right, up, and down automatically to follow a moving object. During Week 1, your team designs and tests the entire system virtually on your own laptops. During Week 2, you connect remotely to <strong>our physical desktop robot</strong>, load your team's code, and watch real hardware track a moving target live on camera.
+        </p>
+      </div>
+
+      <!-- 3 REAL HARDWARE PHOTOS -->
+      <div class="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
+        <figure>
+          <div class="overflow-hidden rounded-md bg-stone-200">
+            <img
+              src="https://images.unsplash.com/photo-1581092335397-9583eb92d232?auto=format&fit=crop&w=1000&q=85"
+              alt="Mechanical engineer building robotic hardware"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+            <strong class="font-medium text-ink">Mechanical:</strong> 3D CAD brackets, weight balance, motor strength, and smooth joint motion.
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="overflow-hidden rounded-md bg-stone-200">
+            <img
+              src="https://images.unsplash.com/photo-1663057270471-8653f9a57f18?auto=format&fit=crop&w=1000&q=85"
+              alt="Microcontroller board and wiring hardware"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+            <strong class="font-medium text-ink">Electronics:</strong> Safe power wiring, microcontroller setup, and smooth motor movement.
+          </figcaption>
+        </figure>
+        <figure>
+          <div class="overflow-hidden rounded-md bg-stone-200">
+            <img
+              src="https://images.unsplash.com/photo-1705579611866-8e86b797390b?auto=format&fit=crop&w=1000&q=85"
+              alt="Camera test setup next to engineering laptop"
+              class="aspect-[4/3] w-full object-cover"
+            />
+          </div>
+          <figcaption class="mt-3 text-xs leading-relaxed text-muted">
+            <strong class="font-medium text-ink">Software &amp; Physical Rig:</strong> Camera detection, virtual tests, and live remote hardware control.
+          </figcaption>
+        </figure>
+      </div>
+
+      <!-- EXPLICIT TOPICS COVERED (UNIFORM STYLING ACROSS ALL 3 CARDS) -->
+      <div class="mt-14">
+        <div class="flex flex-col justify-between gap-2 border-b border-rule pb-3 sm:flex-row sm:items-baseline">
+          <h3 class="font-display text-xl font-semibold text-ink">Topics covered across Cohort 01</h3>
+          <span class="text-xs text-muted">You specialize in one track while learning how the other two integrate with yours.</span>
+        </div>
+
+        <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
+          <!-- Track 1: Mechanical -->
+          <div class="rounded-lg border border-rule bg-white p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ink">01 · Mechanical Track</span>
+            <p class="mt-1 text-xs text-muted">Onshape (Browser CAD) &amp; Virtual Testing</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-muted">
+              <li class="flex gap-2.5"><span class="font-medium text-ink">1.</span> 3D part &amp; moving assembly modeling in Onshape</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">2.</span> Estimating payload weight &amp; motor strength (torque basics)</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">3.</span> Designing rigid brackets, joints &amp; safe turn limits</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">4.</span> Preparing CAD models for virtual physics simulation</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">5.</span> Troubleshooting alignment, flex &amp; mechanical play</li>
+            </ul>
+          </div>
+
+          <!-- Track 2: Electronics -->
+          <div class="rounded-lg border border-rule bg-white p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ink">02 · Electronics Track</span>
+            <p class="mt-1 text-xs text-muted">Wokwi Circuit Simulator &amp; ESP32 Board</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-muted">
+              <li class="flex gap-2.5"><span class="font-medium text-ink">1.</span> Microcontroller basics &amp; reading board pinouts</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">2.</span> Safe power wiring (separating motor power from logic)</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">3.</span> Building &amp; testing virtual circuits before physical wires</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">4.</span> Writing smooth, shake-free motor movement (feedback control)</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">5.</span> Reliable serial communication between laptop and board</li>
+            </ul>
+          </div>
+
+          <!-- Track 3: Software -->
+          <div class="rounded-lg border border-rule bg-white p-6">
+            <span class="text-xs font-semibold uppercase tracking-wider text-ink">03 · Software Track</span>
+            <p class="mt-1 text-xs text-muted">Python, OpenCV &amp; Webots Simulator</p>
+            <ul class="mt-5 space-y-2.5 text-sm text-muted">
+              <li class="flex gap-2.5"><span class="font-medium text-ink">1.</span> Clean Python scripting for live hardware control</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">2.</span> Detecting &amp; tracking a colored object on a live webcam</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">3.</span> Converting camera position error into motor turn angles</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">4.</span> Testing control logic inside a 3D physics simulator</li>
+              <li class="flex gap-2.5"><span class="font-medium text-ink">5.</span> Running code remotely on real motors &amp; tuning response delay</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. TIMELINE & RESUME OUTCOMES (DEDICATED CLEAN BAND TO PREVENT SCROLL FATIGUE) -->
+  <section class="border-t border-rule bg-white py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Schedule &amp; Deliverables · 10–12 hrs/week</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-ink">
+          Two focused weeks. Real proof for your portfolio.
+        </h2>
+      </div>
+
+      <!-- UNIFORM 4-STEP TIMELINE -->
+      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div class="border-t border-rule pt-4">
+          <span class="text-xs font-medium text-muted">Days 1–3 · Dec 14–16</span>
+          <h3 class="mt-1.5 font-display text-base font-semibold text-ink">Kickoff &amp; Setup</h3>
+          <p class="mt-2 text-xs leading-relaxed text-muted">Live onboarding call. Every team gets Onshape, Wokwi, and simulation templates working on Day 1 so nobody gets stuck installing tools.</p>
+        </div>
+        <div class="border-t border-rule pt-4">
+          <span class="text-xs font-medium text-muted">Days 4–7 · Dec 17–20</span>
+          <h3 class="mt-1.5 font-display text-base font-semibold text-ink">Virtual Build &amp; Industry Review</h3>
+          <p class="mt-2 text-xs leading-relaxed text-muted">Finish virtual CAD, circuit, and camera tracking. Present to practicing industry engineers on Dec 20 for a live design critique.</p>
+        </div>
+        <div class="border-t border-rule pt-4">
+          <span class="text-xs font-medium text-muted">Days 8–14 · Dec 21–27</span>
+          <h3 class="mt-1.5 font-display text-base font-semibold text-ink">Live Physical Hardware Testing</h3>
+          <p class="mt-2 text-xs leading-relaxed text-muted">Book live slots on our physical desktop robot, run your team's code, solve real-world vibration and delay, and record your demo.</p>
+        </div>
+        <div class="border-t border-rule pt-4">
+          <span class="text-xs font-medium text-muted">Dec 28–29 &amp; Jan onwards</span>
+          <h3 class="mt-1.5 font-display text-base font-semibold text-ink">Demo Day → Stage 2 Products</h3>
+          <p class="mt-2 text-xs leading-relaxed text-muted">Present finished systems on Dec 28–29. Teams who complete Stage 1 can continue into Stage 2 (Jan+) to build real-world products.</p>
+        </div>
+      </div>
+
+      <!-- WHAT GOES ON YOUR RESUME -->
+      <div class="mt-14 rounded-lg bg-ink p-7 text-paper sm:p-9">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-stone-400">What you walk away with by Dec 29</p>
+        <div class="mt-6 grid grid-cols-1 gap-6 text-sm sm:grid-cols-2 md:grid-cols-4">
+          <div>
+            <p class="font-display font-semibold text-white">Working Hardware Video</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Recorded proof of your team's work controlling real motors, ready for LinkedIn and applications.</p>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-white">Complete Project Files</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Public 3D CAD assembly, torque calculations, circuit diagram, and clean code repository.</p>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-white">Industry Review Notes</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Written technical critique from working robotics engineers that you can discuss in interviews.</p>
+          </div>
+          <div>
+            <p class="font-display font-semibold text-white">Cross-Discipline Proof</p>
+            <p class="mt-1.5 text-xs leading-relaxed text-stone-400">Hands-on evidence that you can integrate mechanical, electronics, and software work under deadlines.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05. FOUNDER STORY (MOVED ABOVE PRICING TO BUILD TRUST FIRST) -->
+  <section id="founder" class="border-t border-rule py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
+        <div class="lg:col-span-5">
+          <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Who is behind colablearn</p>
+          <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-ink">
+            Returning full-time to engineering, and building the community I wished I had.
+          </h2>
+        </div>
+        <div class="lg:col-span-7">
+          <div class="rounded-lg border border-rule bg-white p-6 sm:p-8">
+            <!-- EDIT YOUR NAME BELOW -->
+            <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-4">
+              <h3 class="font-display text-xl font-semibold text-ink">Mukesh Choyal</h3>
+              <span class="text-xs font-medium text-muted">Founder, colablearn</span>
+            </div>
+            <div class="mt-4 flex flex-wrap gap-2 text-xs">
+              <span class="rounded bg-paper px-3 py-1 font-medium text-ink">M.S. Mechanical Engineering · Northwestern University</span>
+              <span class="rounded bg-paper px-3 py-1 font-medium text-ink">B.E. Mechanical · NHCE Bengaluru</span>
+            </div>
+            <div class="mt-5 space-y-3 text-sm leading-relaxed text-muted">
+              <p>
+                During my Master’s at Northwestern University, my most rewarding work sat at the intersection of manufacturing technology and robotics, where classroom theory turned into physical machines. After spending the last few years running real-world operations in my family business, I am returning full-time to my true passion: engineering.
+              </p>
+              <p>
+                I started <strong class="font-medium text-ink">colablearn</strong> because the gap between studying engineering and actually building working systems shouldn't feel impossible to cross alone. Alongside daily mentors and practicing industry reviewers, our goal is simple: help serious learners build real work they are proud to put their name on.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06. SIMPLE PRICING & FREE WIKI -->
+  <section id="pricing" class="border-t border-rule bg-white py-20 sm:py-24">
+    <div class="mx-auto max-w-6xl px-6">
+      <div class="max-w-2xl">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Pricing &amp; Open Access</p>
+        <h2 class="mt-3 font-display text-3xl font-semibold tracking-[-0.025em] text-ink sm:text-4xl">
+          Follow the study wiki for free, or join Cohort 01 for ₹4,999.
+        </h2>
+        <p class="mt-4 text-sm leading-relaxed text-muted">
+          Our curated study roadmap and open community channels are accessible to anyone without paying. Join Cohort 01 when you want a vetted team, live physical hardware access, daily unblocking mentors, and industry reviews.
+        </p>
+      </div>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
+        <!-- Paid Card (Primary Focus - 7 cols) -->
+        <div class="rounded-lg border border-ink bg-white p-7 sm:p-8 md:col-span-7">
+          <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-5">
+            <div>
+              <span class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">Cohort 01 · 14-Day Guided Build</span>
+              <p class="mt-1 text-xs text-muted">Dec 14 – Dec 27, 2026 · Limited to 15 seats</p>
+            </div>
+            <span class="font-display text-3xl font-bold tabular-nums text-ink">₹4,999</span>
+          </div>
+
+          <ul class="mt-6 grid grid-cols-1 gap-3 text-sm text-ink sm:grid-cols-2">
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Vetted 3-person team matched by level</li>
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Live physical desktop robot access</li>
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Daily mentors to unblock roadblocks</li>
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Industry professional design reviews</li>
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Matched peer course study circle</li>
+            <li class="flex items-start gap-2"><span class="text-accent">✓</span> Live Demo Day (Dec 28–29)</li>
+          </ul>
+
+          <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <a href="#join" onclick="switchJoinTab('paid')" class="rounded-full bg-ink px-7 py-3 text-center text-xs font-medium text-paper transition hover:bg-accent">
+              Apply for Cohort 01 →
+            </a>
+            <span class="text-xs text-muted">100% credited toward Stage 2 (₹15,000)</span>
+          </div>
+        </div>
+
+        <!-- Free Card (Secondary Option - 5 cols) -->
+        <div class="flex flex-col justify-between rounded-lg border border-rule bg-paper p-7 sm:p-8 md:col-span-5">
+          <div>
+            <div class="flex items-baseline justify-between border-b border-rule pb-5">
+              <div>
+                <span class="text-xs font-semibold uppercase tracking-[0.14em] text-muted">Open Community &amp; Wiki</span>
+                <p class="mt-1 text-xs text-muted">Self-paced access for everyone</p>
+              </div>
+              <span class="font-display text-2xl font-bold text-ink">Free</span>
+            </div>
+            <p class="mt-5 text-sm leading-relaxed text-muted">
+              Not ready to commit to a 14-day build right now? Access our complete Cohort 01 study wiki, curated links for CAD, electronics, and Python, and join our public study channels at no cost.
+            </p>
+          </div>
+          <a href="#join" onclick="switchJoinTab('free')" class="mt-7 block w-full rounded-full border border-ink py-3 text-center text-xs font-medium text-ink transition hover:bg-ink hover:text-paper">
+            Access Free Study Wiki →
+          </a>
+        </div>
+      </div>
+
+      <!-- TWO UNIFORM CLARITY NOTES -->
+      <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-2">
+        <div class="border-t border-rule pt-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">Why we charge ₹4,999</p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            Two reasons. First, your fee directly funds the physical hardware rigs, components, cloud tools, and mentorship supporting your team. Second, financial commitment filters for seriousness, ensuring every teammate in your pod shows up and finishes the project. If you continue into Stage 2 (our ₹15,000 Real Product Cohort in January), your ₹4,999 is credited in full.
+          </p>
+        </div>
+        <div class="border-t border-rule pt-5">
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-ink">Week 1 Progress Guarantee</p>
+          <p class="mt-2 text-xs leading-relaxed text-muted">
+            Participate actively during Week 1. If you genuinely feel you are not making measurable engineering progress by Day 7, write to us and receive a full 100% refund.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 07. DUAL-PATH JOIN SECTION -->
+  <section id="join" class="border-t border-rule py-20 sm:py-24">
+    <div class="mx-auto max-w-2xl px-6">
+      <div class="text-center">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Get Started</p>
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.025em] text-ink">
+          Join colablearn
+        </h2>
+      </div>
+
+      <!-- TAB SWITCHER -->
+      <div class="mt-8 grid grid-cols-2 rounded-full border border-rule bg-white p-1">
+        <button id="tabPaidBtn" type="button" onclick="switchJoinTab('paid')" class="rounded-full bg-ink py-2.5 text-xs font-medium text-paper transition">
+          Apply for Cohort 01 (₹4,999)
+        </button>
+        <button id="tabFreeBtn" type="button" onclick="switchJoinTab('free')" class="rounded-full py-2.5 text-xs font-medium text-muted transition hover:text-ink">
+          Access Free Study Wiki
+        </button>
+      </div>
+
+      <!-- PANEL A: COHORT 01 APPLICATION -->
+      <div id="panelPaid" class="mt-8 rounded-lg border border-rule bg-white p-6 sm:p-8">
+        <p class="text-sm leading-relaxed text-muted">
+          Cohort 01 starts <strong class="font-medium text-ink">Dec 14</strong> (applications close Dec 13). Your answers help us match both your <strong class="font-medium text-ink">3-person Build Pod</strong> and your <strong class="font-medium text-ink">Peer Study Circle</strong>. Nothing is charged today; seat confirmation happens only after selection.
+        </p>
+
+        <form id="paidForm" class="mt-8 space-y-6">
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Full Name *</label>
+              <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., Rohan Kulkarni" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
+              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">Email Address *</label>
+              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">Current Status (College &amp; Sem / Role) *</label>
+              <input type="text" name="background" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., NHCE 3rd Sem Mech / Design Eng" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Which Track Will You Own? *</label>
+              <select name="pod_role" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+                <option value="">Select track...</option>
+                <option>Mechanical (3D CAD, Torque &amp; Motion)</option>
+                <option>Electronics (Boards, Power &amp; Motor Control)</option>
+                <option>Software (Python, Camera Tracking &amp; Sim)</option>
+                <option>Mechanical Student — open to learning Electronics/Code too</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">Experience Level (For Pod Matching) *</label>
+              <select name="experience" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+                <option value="">Select level...</option>
+                <option>Beginner Pod — eager to build my first real system</option>
+                <option>Intermediate Pod — tried basic CAD, Arduino, or Python</option>
+                <option>Experienced / Working Engineer Pod</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Course Study Circle Topic *</label>
+              <select name="study_track" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+                <option value="">What do you want to co-study?</option>
+                <option>3D CAD &amp; Mechanical Mechanisms</option>
+                <option>Intro to Electronics, ESP32 &amp; Motors</option>
+                <option>Python &amp; Camera Tracking Basics</option>
+                <option>Robotics Simulation Foundations</option>
+                <option>Engineering Mechanics &amp; Control Basics</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">Best Availability (IST) *</label>
+              <select name="availability" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+                <option value="">Select schedule overlap...</option>
+                <option>Weekday Evenings (7 PM – 10 PM)</option>
+                <option>Weekday Afternoons (2 PM – 6 PM)</option>
+                <option>Weekday Mornings (8 AM – 12 PM)</option>
+                <option>Weekends (Flexible blocks)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="rounded-md bg-paper p-4">
+            <label class="block text-xs font-medium text-ink">Bringing a friend from another branch (ECE / CSE / Mech)? (Optional)</label>
+            <input type="text" name="buddy" class="mt-1.5 w-full border-b border-rule bg-transparent py-1.5 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., Sneha (3rd Sem ECE) — 98XXXXXXXX" />
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink">What excites you about building hardware, or share a link to anything you've tried? *</label>
+            <textarea name="curiosity" rows="2" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="2 lines on your learning goal (or a GitHub/LinkedIn/project link)"></textarea>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink">Seriousness Check: Cohort 01 fee is ₹4,999 upon selection (credited toward Stage 2). Ready to commit if selected? *</label>
+            <select name="commitment" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+              <option value="">Select readiness...</option>
+              <option>Yes — ready to confirm within 24 hours upon selection</option>
+              <option>Yes — I will need 24 hours to discuss with my parents</option>
+              <option>No — I prefer to start with the Free Study Wiki first</option>
+            </select>
+          </div>
+
+          <button type="submit" id="paidSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
+            Submit Cohort 01 Application
+          </button>
+
+          <div id="paidSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-4 text-center">
+            <p class="text-sm font-medium text-emerald-900">Cohort 01 application received.</p>
+            <p class="mt-1 text-xs text-emerald-700">We review applications daily. Shortlisted builders receive a WhatsApp message within 12 hours for a quick 10-minute chat.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- PANEL B: FREE OPEN COMMUNITY & STUDY WIKI -->
+      <div id="panelFree" class="mt-8 hidden rounded-lg border border-rule bg-white p-6 sm:p-8">
+        <p class="text-sm leading-relaxed text-muted">
+          Enter your details below to unlock our <strong class="font-medium text-ink">Open Study Wiki</strong> (all Cohort 01 topics, curated free learning links, and the full project roadmap) along with an invite to our public community channels.
+        </p>
+
+        <form id="freeForm" class="mt-8 space-y-5">
+          <div>
+            <label class="block text-xs font-medium text-ink">Full Name *</label>
+            <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="Your name" />
+          </div>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Email Address *</label>
+              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
+              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-medium text-ink">Which core engineering area do you want future cohorts or study wikis for? *</label>
+            <select name="interest" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+              <option value="">Select primary interest...</option>
+              <option>Robotics &amp; Automation</option>
+              <option>Electric Vehicles &amp; Automotive</option>
+              <option>Manufacturing Tech &amp; CAD/DFM</option>
+              <option>Embedded Systems &amp; IoT</option>
+              <option>Software &amp; AI for Hardware</option>
+            </select>
+          </div>
+
+          <button type="submit" id="freeSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
+            Unlock Free Study Wiki &amp; Community
+          </button>
+
+          <div id="freeSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-5 text-center">
+            <p class="text-sm font-medium text-emerald-900">Welcome to the colablearn open community.</p>
+            <p class="mt-1 text-xs text-emerald-700">We've saved your spot and will send the Open Study Wiki and community invite directly to your email and WhatsApp.</p>
+            <a id="wikiDirectLink" href="#" target="_blank" class="mt-3 hidden inline-block rounded-full bg-ink px-5 py-2 text-xs font-medium text-paper">
+              Open Study Wiki Now →
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-rule bg-paper py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-muted sm:flex-row">
+      <span class="font-display font-semibold text-ink">colablearn<span class="text-accent">.</span></span>
+      <span>Interdisciplinary Engineering Builder Community · Cohort 01 Starts Dec 14, 2026</span>
+    </div>
+  </footer>
+
+  <!-- INTERACTIVE TABS & FORM HANDLER -->
+  <script>
+    // ================= CONFIGURE THESE 3 LINKS BEFORE PUBLISHING =================
+    const PAID_FORMSPREE_URL = "";   // Free Formspree URL for Paid Cohort 01 applicants
+    const FREE_FORMSPREE_URL = "";   // Free Formspree URL for Free Study Wiki signups
+    const NOTION_WIKI_URL    = "";   // Optional: Public Notion link to your Open Study Wiki
+    // =============================================================================
+
+    function switchJoinTab(tab) {
+      const paidPanel = document.getElementById('panelPaid');
+      const freePanel = document.getElementById('panelFree');
+      const paidBtn = document.getElementById('tabPaidBtn');
+      const freeBtn = document.getElementById('tabFreeBtn');
+
+      if (tab === 'free') {
+        paidPanel.classList.add('hidden');
+        freePanel.classList.remove('hidden');
+        freeBtn.className = 'rounded-full bg-ink py-2.5 text-xs font-medium text-paper transition';
+        paidBtn.className = 'rounded-full py-2.5 text-xs font-medium text-muted transition hover:text-ink';
+      } else {
+        freePanel.classList.add('hidden');
+        paidPanel.classList.remove('hidden');
+        paidBtn.className = 'rounded-full bg-ink py-2.5 text-xs font-medium text-paper transition';
+        freeBtn.className = 'rounded-full py-2.5 text-xs font-medium text-muted transition hover:text-ink';
+      }
+    }
+
+    async function handleFormSubmit(formId, btnId, successId, endpoint, isFree) {
+      document.getElementById(formId).addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const btn = document.getElementById(btnId);
+        const origText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Submitting...';
+
+        if (endpoint) {
+          try {
+            const res = await fetch(endpoint, {
+              method: 'POST',
+              body: new FormData(form),
+              headers: { 'Accept': 'application/json' }
+            });
+            if (!res.ok) throw new Error('Error');
+          } catch (err) {
+            alert('Network error. Please try again.');
+            btn.disabled = false;
+            btn.textContent = origText;
+            return;
+          }
+        }
+
+        form.reset();
+        btn.classList.add('hidden');
+        document.getElementById(successId).classList.remove('hidden');
+
+        if (isFree && NOTION_WIKI_URL) {
+          const link = document.getElementById('wikiDirectLink');
+          link.href = NOTION_WIKI_URL;
+          link.classList.remove('hidden');
+        }
+      });
+    }
+
+    handleFormSubmit('paidForm', 'paidSubmitBtn', 'paidSuccess', PAID_FORMSPREE_URL, false);
+    handleFormSubmit('freeForm', 'freeSubmitBtn', 'freeSuccess', FREE_FORMSPREE_URL, true);
+  </script>
+
+</body>
+</html>
