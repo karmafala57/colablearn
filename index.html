@@ -113,8 +113,8 @@
     </div>
   </header>
 
-  <!-- 02. METHODOLOGY (STRICT UNIFORM STYLING) -->
-  <section id="methodology" class="border-t border-rule bg-white py-20 sm:py-24">
+  <!-- 02. METHODOLOGY -->
+  <section id="methodology" class="scroll-mt-20 border-t border-rule bg-white py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="max-w-2xl">
         <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">How learning works here</p>
@@ -126,7 +126,6 @@
         </p>
       </div>
 
-      <!-- ALL 4 ITEMS USE IDENTICAL BORDER & COLOR HIERARCHY -->
       <div class="mt-14 grid grid-cols-1 gap-x-10 gap-y-12 sm:grid-cols-2">
         <div class="border-t border-rule pt-5">
           <span class="text-xs font-semibold tracking-wider text-muted">01</span>
@@ -178,8 +177,125 @@
     </div>
   </section>
 
-  <!-- 03. COHORT 01: APPLIED ROBOTICS (CLEAR, EXTENSIVE & JARGON-FREE) -->
-  <section id="cohort01" class="border-t border-rule py-20 sm:py-24">
+  <!-- 03. FAST DUAL-PATH JOIN SECTION (MOVED UP BEFORE COHORT DETAILS) -->
+  <section id="join" class="scroll-mt-20 border-t border-rule bg-paper py-20 sm:py-24">
+    <div class="mx-auto max-w-2xl px-6">
+      <div class="text-center">
+        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Takes 30 seconds · Cohort 01 Starts Dec 14</p>
+        <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.025em] text-ink">
+          Join colablearn
+        </h2>
+        <p class="mt-2 text-sm text-muted">
+          Apply for the 14-day guided Robotics cohort, or grab our free study wiki right away.
+        </p>
+      </div>
+
+      <!-- TAB SWITCHER -->
+      <div class="mt-8 grid grid-cols-2 rounded-full border border-rule bg-white p-1">
+        <button id="tabPaidBtn" type="button" onclick="switchJoinTab('paid')" class="rounded-full bg-ink py-2.5 text-xs font-medium text-paper transition">
+          Apply for Cohort 01 (₹4,999)
+        </button>
+        <button id="tabFreeBtn" type="button" onclick="switchJoinTab('free')" class="rounded-full py-2.5 text-xs font-medium text-muted transition hover:text-ink">
+          Access Free Study Wiki
+        </button>
+      </div>
+
+      <!-- PANEL A: STREAMLINED 5-FIELD COHORT 01 FORM -->
+      <div id="panelPaid" class="mt-6 rounded-lg border border-rule bg-white p-6 sm:p-8">
+        <form id="paidForm" class="space-y-5">
+          <input type="hidden" name="form_type" value="Cohort 01 Paid (Rs 4,999)" />
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Full Name *</label>
+              <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., Rohan Kulkarni" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
+              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">Email Address *</label>
+              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">College &amp; Sem / Current Role *</label>
+              <input type="text" name="background" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., NHCE 3rd Sem Mech" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-medium text-ink">Which track do you want to build in? *</label>
+            <select name="pod_role" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
+              <option value="">Select your track...</option>
+              <option>Mechanical (3D CAD, Torque &amp; Motion)</option>
+              <option>Electronics (Boards, Power &amp; Motor Control)</option>
+              <option>Software (Python, Camera Tracking &amp; Sim)</option>
+              <option>Open to any track / Exploring</option>
+            </select>
+          </div>
+
+          <div class="pt-1">
+            <button type="submit" id="paidSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
+              Apply for Cohort 01 →
+            </button>
+            <p class="mt-3 text-center text-xs text-muted">
+              Nothing charged today · ₹4,999 upon selection · 10-min WhatsApp chat to match your team. <a href="#cohort01" class="underline decoration-rule underline-offset-2 hover:text-ink">See syllabus below ↓</a>
+            </p>
+          </div>
+
+          <div id="paidSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-4 text-center">
+            <p class="text-sm font-medium text-emerald-900">Application received.</p>
+            <p class="mt-1 text-xs text-emerald-700">We review applications daily and will message you on WhatsApp within 12 hours for a quick 10-minute chat to match your team.</p>
+          </div>
+        </form>
+      </div>
+
+      <!-- PANEL B: STREAMLINED 3-FIELD FREE WIKI FORM -->
+      <div id="panelFree" class="mt-6 hidden rounded-lg border border-rule bg-white p-6 sm:p-8">
+        <p class="text-sm leading-relaxed text-muted">
+          Get instant access to our <strong class="font-medium text-ink">Open Study Wiki</strong> (all Cohort 01 topics, curated free guides, and our public community channels).
+        </p>
+
+        <form id="freeForm" class="mt-6 space-y-5">
+          <input type="hidden" name="form_type" value="Free Study Wiki & Community" />
+
+          <div>
+            <label class="block text-xs font-medium text-ink">Full Name *</label>
+            <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="Your name" />
+          </div>
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
+            <div>
+              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
+              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
+            </div>
+            <div>
+              <label class="block text-xs font-medium text-ink">Email Address *</label>
+              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
+            </div>
+          </div>
+
+          <button type="submit" id="freeSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
+            Unlock Free Study Wiki →
+          </button>
+
+          <div id="freeSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-5 text-center">
+            <p class="text-sm font-medium text-emerald-900">Welcome to the colablearn open community.</p>
+            <p class="mt-1 text-xs text-emerald-700">We've saved your spot and will send the Open Study Wiki and community invite directly to your email and WhatsApp.</p>
+            <a id="wikiDirectLink" href="#" target="_blank" class="mt-3 hidden inline-block rounded-full bg-ink px-5 py-2 text-xs font-medium text-paper">
+              Open Study Wiki Now →
+            </a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04. COHORT 01: APPLIED ROBOTICS (CLEAR, EXTENSIVE & JARGON-FREE) -->
+  <section id="cohort01" class="scroll-mt-20 border-t border-rule bg-white py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="flex flex-col justify-between gap-6 md:flex-row md:items-end">
         <div class="max-w-2xl">
@@ -193,8 +309,8 @@
         </p>
       </div>
 
-      <!-- COHORT 01 MANDATE (CLEAN, DIRECT, NO EXTRA TAGS) -->
-      <div class="mt-10 rounded-lg border border-rule bg-white p-6 sm:p-8">
+      <!-- COHORT 01 MANDATE -->
+      <div class="mt-10 rounded-lg border border-rule bg-paper p-6 sm:p-8">
         <p class="text-xs font-semibold uppercase tracking-[0.16em] text-muted">Cohort 01 Mandate</p>
         <p class="mt-3 text-base leading-relaxed text-ink">
           Every three-person team will design, wire, program, and test a <strong>Robotic Camera Mount</strong> that turns left, right, up, and down automatically to follow a moving object. During Week 1, your team designs and tests the entire system virtually on your own laptops. During Week 2, you connect remotely to <strong>our physical desktop robot</strong>, load your team's code, and watch real hardware track a moving target live on camera.
@@ -241,7 +357,7 @@
         </figure>
       </div>
 
-      <!-- EXPLICIT TOPICS COVERED (UNIFORM STYLING ACROSS ALL 3 CARDS) -->
+      <!-- EXPLICIT TOPICS COVERED -->
       <div class="mt-14">
         <div class="flex flex-col justify-between gap-2 border-b border-rule pb-3 sm:flex-row sm:items-baseline">
           <h3 class="font-display text-xl font-semibold text-ink">Topics covered across Cohort 01</h3>
@@ -249,8 +365,7 @@
         </div>
 
         <div class="mt-8 grid grid-cols-1 gap-6 md:grid-cols-3">
-          <!-- Track 1: Mechanical -->
-          <div class="rounded-lg border border-rule bg-white p-6">
+          <div class="rounded-lg border border-rule bg-paper p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-ink">01 · Mechanical Track</span>
             <p class="mt-1 text-xs text-muted">Onshape (Browser CAD) &amp; Virtual Testing</p>
             <ul class="mt-5 space-y-2.5 text-sm text-muted">
@@ -262,8 +377,7 @@
             </ul>
           </div>
 
-          <!-- Track 2: Electronics -->
-          <div class="rounded-lg border border-rule bg-white p-6">
+          <div class="rounded-lg border border-rule bg-paper p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-ink">02 · Electronics Track</span>
             <p class="mt-1 text-xs text-muted">Wokwi Circuit Simulator &amp; ESP32 Board</p>
             <ul class="mt-5 space-y-2.5 text-sm text-muted">
@@ -275,8 +389,7 @@
             </ul>
           </div>
 
-          <!-- Track 3: Software -->
-          <div class="rounded-lg border border-rule bg-white p-6">
+          <div class="rounded-lg border border-rule bg-paper p-6">
             <span class="text-xs font-semibold uppercase tracking-wider text-ink">03 · Software Track</span>
             <p class="mt-1 text-xs text-muted">Python, OpenCV &amp; Webots Simulator</p>
             <ul class="mt-5 space-y-2.5 text-sm text-muted">
@@ -292,8 +405,8 @@
     </div>
   </section>
 
-  <!-- 04. TIMELINE & RESUME OUTCOMES (DEDICATED CLEAN BAND TO PREVENT SCROLL FATIGUE) -->
-  <section class="border-t border-rule bg-white py-20 sm:py-24">
+  <!-- 05. TIMELINE & RESUME OUTCOMES -->
+  <section class="border-t border-rule bg-paper py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="max-w-2xl">
         <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Schedule &amp; Deliverables · 10–12 hrs/week</p>
@@ -302,7 +415,6 @@
         </h2>
       </div>
 
-      <!-- UNIFORM 4-STEP TIMELINE -->
       <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
         <div class="border-t border-rule pt-4">
           <span class="text-xs font-medium text-muted">Days 1–3 · Dec 14–16</span>
@@ -351,8 +463,8 @@
     </div>
   </section>
 
-  <!-- 05. FOUNDER STORY (MOVED ABOVE PRICING TO BUILD TRUST FIRST) -->
-  <section id="founder" class="border-t border-rule py-20 sm:py-24">
+  <!-- 06. FOUNDER STORY -->
+  <section id="founder" class="scroll-mt-20 border-t border-rule bg-white py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-start">
         <div class="lg:col-span-5">
@@ -362,15 +474,14 @@
           </h2>
         </div>
         <div class="lg:col-span-7">
-          <div class="rounded-lg border border-rule bg-white p-6 sm:p-8">
-            <!-- EDIT YOUR NAME BELOW -->
+          <div class="rounded-lg border border-rule bg-paper p-6 sm:p-8">
             <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-4">
               <h3 class="font-display text-xl font-semibold text-ink">Mukesh Choyal</h3>
               <span class="text-xs font-medium text-muted">Founder, colablearn</span>
             </div>
             <div class="mt-4 flex flex-wrap gap-2 text-xs">
-              <span class="rounded bg-paper px-3 py-1 font-medium text-ink">M.S. Mechanical Engineering · Northwestern University</span>
-              <span class="rounded bg-paper px-3 py-1 font-medium text-ink">B.E. Mechanical · NHCE Bengaluru</span>
+              <span class="rounded bg-white px-3 py-1 font-medium text-ink">M.S. Mechanical Engineering · Northwestern University</span>
+              <span class="rounded bg-white px-3 py-1 font-medium text-ink">B.E. Mechanical · NHCE Bengaluru</span>
             </div>
             <div class="mt-5 space-y-3 text-sm leading-relaxed text-muted">
               <p>
@@ -386,8 +497,8 @@
     </div>
   </section>
 
-  <!-- 06. SIMPLE PRICING & FREE WIKI -->
-  <section id="pricing" class="border-t border-rule bg-white py-20 sm:py-24">
+  <!-- 07. SIMPLE PRICING & FREE WIKI -->
+  <section id="pricing" class="scroll-mt-20 border-t border-rule bg-paper py-20 sm:py-24">
     <div class="mx-auto max-w-6xl px-6">
       <div class="max-w-2xl">
         <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Pricing &amp; Open Access</p>
@@ -400,7 +511,7 @@
       </div>
 
       <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-12">
-        <!-- Paid Card (Primary Focus - 7 cols) -->
+        <!-- Paid Card -->
         <div class="rounded-lg border border-ink bg-white p-7 sm:p-8 md:col-span-7">
           <div class="flex flex-wrap items-baseline justify-between gap-2 border-b border-rule pb-5">
             <div>
@@ -421,14 +532,14 @@
 
           <div class="mt-7 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <a href="#join" onclick="switchJoinTab('paid')" class="rounded-full bg-ink px-7 py-3 text-center text-xs font-medium text-paper transition hover:bg-accent">
-              Apply for Cohort 01 →
+              Apply for Cohort 01 ↑
             </a>
             <span class="text-xs text-muted">100% credited toward Stage 2 (₹15,000)</span>
           </div>
         </div>
 
-        <!-- Free Card (Secondary Option - 5 cols) -->
-        <div class="flex flex-col justify-between rounded-lg border border-rule bg-paper p-7 sm:p-8 md:col-span-5">
+        <!-- Free Card -->
+        <div class="flex flex-col justify-between rounded-lg border border-rule bg-white p-7 sm:p-8 md:col-span-5">
           <div>
             <div class="flex items-baseline justify-between border-b border-rule pb-5">
               <div>
@@ -442,7 +553,7 @@
             </p>
           </div>
           <a href="#join" onclick="switchJoinTab('free')" class="mt-7 block w-full rounded-full border border-ink py-3 text-center text-xs font-medium text-ink transition hover:bg-ink hover:text-paper">
-            Access Free Study Wiki →
+            Access Free Study Wiki ↑
           </a>
         </div>
       </div>
@@ -465,180 +576,8 @@
     </div>
   </section>
 
-  <!-- 07. DUAL-PATH JOIN SECTION -->
-  <section id="join" class="border-t border-rule py-20 sm:py-24">
-    <div class="mx-auto max-w-2xl px-6">
-      <div class="text-center">
-        <p class="text-xs font-medium uppercase tracking-[0.16em] text-muted">Get Started</p>
-        <h2 class="mt-2 font-display text-3xl font-semibold tracking-[-0.025em] text-ink">
-          Join colablearn
-        </h2>
-      </div>
-
-      <!-- TAB SWITCHER -->
-      <div class="mt-8 grid grid-cols-2 rounded-full border border-rule bg-white p-1">
-        <button id="tabPaidBtn" type="button" onclick="switchJoinTab('paid')" class="rounded-full bg-ink py-2.5 text-xs font-medium text-paper transition">
-          Apply for Cohort 01 (₹4,999)
-        </button>
-        <button id="tabFreeBtn" type="button" onclick="switchJoinTab('free')" class="rounded-full py-2.5 text-xs font-medium text-muted transition hover:text-ink">
-          Access Free Study Wiki
-        </button>
-      </div>
-
-      <!-- PANEL A: COHORT 01 APPLICATION -->
-      <div id="panelPaid" class="mt-8 rounded-lg border border-rule bg-white p-6 sm:p-8">
-        <p class="text-sm leading-relaxed text-muted">
-          Cohort 01 starts <strong class="font-medium text-ink">Dec 14</strong> (applications close Dec 13). Your answers help us match both your <strong class="font-medium text-ink">3-person Build Pod</strong> and your <strong class="font-medium text-ink">Peer Study Circle</strong>. Nothing is charged today; seat confirmation happens only after selection.
-        </p>
-
-        <form id="paidForm" class="mt-8 space-y-6">
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label class="block text-xs font-medium text-ink">Full Name *</label>
-              <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., Rohan Kulkarni" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
-              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">Email Address *</label>
-              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">Current Status (College &amp; Sem / Role) *</label>
-              <input type="text" name="background" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., NHCE 3rd Sem Mech / Design Eng" />
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label class="block text-xs font-medium text-ink">Which Track Will You Own? *</label>
-              <select name="pod_role" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-                <option value="">Select track...</option>
-                <option>Mechanical (3D CAD, Torque &amp; Motion)</option>
-                <option>Electronics (Boards, Power &amp; Motor Control)</option>
-                <option>Software (Python, Camera Tracking &amp; Sim)</option>
-                <option>Mechanical Student — open to learning Electronics/Code too</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">Experience Level (For Pod Matching) *</label>
-              <select name="experience" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-                <option value="">Select level...</option>
-                <option>Beginner Pod — eager to build my first real system</option>
-                <option>Intermediate Pod — tried basic CAD, Arduino, or Python</option>
-                <option>Experienced / Working Engineer Pod</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label class="block text-xs font-medium text-ink">Course Study Circle Topic *</label>
-              <select name="study_track" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-                <option value="">What do you want to co-study?</option>
-                <option>3D CAD &amp; Mechanical Mechanisms</option>
-                <option>Intro to Electronics, ESP32 &amp; Motors</option>
-                <option>Python &amp; Camera Tracking Basics</option>
-                <option>Robotics Simulation Foundations</option>
-                <option>Engineering Mechanics &amp; Control Basics</option>
-              </select>
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">Best Availability (IST) *</label>
-              <select name="availability" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-                <option value="">Select schedule overlap...</option>
-                <option>Weekday Evenings (7 PM – 10 PM)</option>
-                <option>Weekday Afternoons (2 PM – 6 PM)</option>
-                <option>Weekday Mornings (8 AM – 12 PM)</option>
-                <option>Weekends (Flexible blocks)</option>
-              </select>
-            </div>
-          </div>
-
-          <div class="rounded-md bg-paper p-4">
-            <label class="block text-xs font-medium text-ink">Bringing a friend from another branch (ECE / CSE / Mech)? (Optional)</label>
-            <input type="text" name="buddy" class="mt-1.5 w-full border-b border-rule bg-transparent py-1.5 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="e.g., Sneha (3rd Sem ECE) — 98XXXXXXXX" />
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-ink">What excites you about building hardware, or share a link to anything you've tried? *</label>
-            <textarea name="curiosity" rows="2" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="2 lines on your learning goal (or a GitHub/LinkedIn/project link)"></textarea>
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-ink">Seriousness Check: Cohort 01 fee is ₹4,999 upon selection (credited toward Stage 2). Ready to commit if selected? *</label>
-            <select name="commitment" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-              <option value="">Select readiness...</option>
-              <option>Yes — ready to confirm within 24 hours upon selection</option>
-              <option>Yes — I will need 24 hours to discuss with my parents</option>
-              <option>No — I prefer to start with the Free Study Wiki first</option>
-            </select>
-          </div>
-
-          <button type="submit" id="paidSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
-            Submit Cohort 01 Application
-          </button>
-
-          <div id="paidSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-4 text-center">
-            <p class="text-sm font-medium text-emerald-900">Cohort 01 application received.</p>
-            <p class="mt-1 text-xs text-emerald-700">We review applications daily. Shortlisted builders receive a WhatsApp message within 12 hours for a quick 10-minute chat.</p>
-          </div>
-        </form>
-      </div>
-
-      <!-- PANEL B: FREE OPEN COMMUNITY & STUDY WIKI -->
-      <div id="panelFree" class="mt-8 hidden rounded-lg border border-rule bg-white p-6 sm:p-8">
-        <p class="text-sm leading-relaxed text-muted">
-          Enter your details below to unlock our <strong class="font-medium text-ink">Open Study Wiki</strong> (all Cohort 01 topics, curated free learning links, and the full project roadmap) along with an invite to our public community channels.
-        </p>
-
-        <form id="freeForm" class="mt-8 space-y-5">
-          <div>
-            <label class="block text-xs font-medium text-ink">Full Name *</label>
-            <input type="text" name="name" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="Your name" />
-          </div>
-          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2">
-            <div>
-              <label class="block text-xs font-medium text-ink">Email Address *</label>
-              <input type="email" name="email" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="you@domain.com" />
-            </div>
-            <div>
-              <label class="block text-xs font-medium text-ink">WhatsApp Number *</label>
-              <input type="tel" name="whatsapp" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink placeholder-stone-400 focus:border-ink focus:outline-none" placeholder="+91 98XXXXXXXX" />
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-ink">Which core engineering area do you want future cohorts or study wikis for? *</label>
-            <select name="interest" required class="mt-1.5 w-full border-b border-rule bg-transparent py-2 text-sm text-ink focus:border-ink focus:outline-none">
-              <option value="">Select primary interest...</option>
-              <option>Robotics &amp; Automation</option>
-              <option>Electric Vehicles &amp; Automotive</option>
-              <option>Manufacturing Tech &amp; CAD/DFM</option>
-              <option>Embedded Systems &amp; IoT</option>
-              <option>Software &amp; AI for Hardware</option>
-            </select>
-          </div>
-
-          <button type="submit" id="freeSubmitBtn" class="w-full rounded-full bg-ink py-3.5 text-sm font-medium text-paper transition hover:bg-accent">
-            Unlock Free Study Wiki &amp; Community
-          </button>
-
-          <div id="freeSuccess" class="hidden rounded-md border border-emerald-200 bg-emerald-50 p-5 text-center">
-            <p class="text-sm font-medium text-emerald-900">Welcome to the colablearn open community.</p>
-            <p class="mt-1 text-xs text-emerald-700">We've saved your spot and will send the Open Study Wiki and community invite directly to your email and WhatsApp.</p>
-            <a id="wikiDirectLink" href="#" target="_blank" class="mt-3 hidden inline-block rounded-full bg-ink px-5 py-2 text-xs font-medium text-paper">
-              Open Study Wiki Now →
-            </a>
-          </div>
-        </form>
-      </div>
-    </div>
-  </section>
-
   <!-- FOOTER -->
-  <footer class="border-t border-rule bg-paper py-10">
+  <footer class="border-t border-rule bg-white py-10">
     <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-muted sm:flex-row">
       <span class="font-display font-semibold text-ink">colablearn<span class="text-accent">.</span></span>
       <span>Interdisciplinary Engineering Builder Community · Cohort 01 Starts Dec 14, 2026</span>
@@ -648,9 +587,9 @@
   <!-- INTERACTIVE TABS & FORM HANDLER -->
   <script>
     // ================= CONFIGURE THESE 3 LINKS BEFORE PUBLISHING =================
-    const PAID_FORMSPREE_URL = "https://formspree.io/f/xyejzbgd";   // Free Formspree URL for Paid Cohort 01 applicants
-    const FREE_FORMSPREE_URL = "https://formspree.io/f/xyejzbgd";   // Free Formspree URL for Free Study Wiki signups
-    const NOTION_WIKI_URL    = "";   // Optional: Public Notion link to your Open Study Wiki
+    const PAID_FORMSPREE_URL = "https://formspree.io/f/xyejzbgd";
+    const FREE_FORMSPREE_URL = "https://formspree.io/f/xyejzbgd";
+    const NOTION_WIKI_URL    = "";   // Paste your public Notion link here once ready
     // =============================================================================
 
     function switchJoinTab(tab) {
